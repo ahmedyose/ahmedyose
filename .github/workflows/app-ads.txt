@@ -1,0 +1,20 @@
+name: Deploy app-ads.txt to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main   # غيره لـ master لو فرع الريبو عندك master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./   # هنا لازم يكون الملف في جذر الريبو
+          keep_files: true
